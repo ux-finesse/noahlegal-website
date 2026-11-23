@@ -59,7 +59,7 @@ export default async function InsightPage({ params }: Props) {
       <main>
         <article id="article" className="mx-auto max-w-[1024px] px-6 pb-24 pt-[72px] text-lg leading-[1.75] text-[#2A3350]">
           <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap gap-2 text-xs text-muted">
-            <Link href="/insights" className="text-muted no-underline">Insights</Link>
+            <Link href="/insights" className="text-muted no-underline">Latest insights</Link>
             {insight.practice && (
               <>
                 <span aria-hidden="true">/</span>

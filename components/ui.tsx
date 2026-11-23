@@ -118,7 +118,7 @@ export function CtaBand({ title, divider = false }: { title: React.ReactNode; di
       <div className="container-site">
         <div className={`flex flex-wrap items-end gap-x-20 gap-y-10 py-28 ${divider ? "border-t border-line" : ""}`}>
           <h2 className="display min-w-0 flex-[999_1_600px] text-[clamp(36px,4.6vw,64px)] leading-[1.05]">{title}</h2>
-          <Button href="/contact">Book a consultation</Button>
+          <Button href="/contact">Request a meeting</Button>
         </div>
       </div>
     </section>

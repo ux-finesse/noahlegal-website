@@ -6,7 +6,7 @@ import { ArrowRight } from "./icons";
 /**
  * One button for the whole site. Change the look here and it updates everywhere.
  *
- *   <Button href="/contact">Book a consultation</Button>
+ *   <Button href="/contact">Request a meeting</Button>
  *   <Button variant="gold" size="lg" href="/expertise">Our expertise</Button>
  *   <Button variant="outline" onClick={…}>Load more</Button>
  *   <Button type="submit" disabled={sending}>Send</Button>

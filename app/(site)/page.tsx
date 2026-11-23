@@ -30,22 +30,20 @@ export default async function HomePage() {
         />
         <div className="relative z-10 flex min-h-[820px] flex-col">
           <Header areas={areas} />
-          <div id="main" className="container-site mt-auto flex flex-wrap items-end gap-14 pb-[120px] pt-24">
-            <div className="min-w-0 flex-[999_1_560px]">
-              <p className="eyebrow mb-7 text-gold">Commercial law · Lagos, Nigeria</p>
-              <h1 className="display text-[clamp(52px,7vw,104px)] leading-[0.98]">
-                Clear counsel.
-                <br />
-                <Accent>Steady</Accent> outcomes.
-              </h1>
-            </div>
-            <div className="min-w-0 flex-[1_1_320px] pb-3">
-              <p className="mb-8 text-lg leading-relaxed text-muted-light">
+          <div id="main" className="container-site mt-auto pb-[120px] pt-24">
+            <div className="max-w-[720px]">
+              <h1 className="display text-[clamp(52px,7vw,104px)] leading-[0.98]">Clear counsel.</h1>
+              <p className="mt-8 max-w-[560px] text-lg leading-relaxed text-muted-light">
                 NOAH LEGAL advises businesses, lenders and investors on the transactions, disputes and regulation that shape their growth.
               </p>
-              <Button variant="gold" href="/expertise">
-                Our expertise
-              </Button>
+              <div className="mt-10 flex flex-wrap gap-3">
+                <Button variant="gold" href="/firm">
+                  About us
+                </Button>
+                <Button variant="outline-light" href="/expertise">
+                  Our expertise
+                </Button>
+              </div>
             </div>
           </div>
         </div>
@@ -114,7 +112,7 @@ export default async function HomePage() {
         {lead && (
           <section className="on-navy bg-navy text-ivory">
             <div className="container-site py-28">
-              <SectionHead dark eyebrow="Insights" title={<>Thinking ahead of <Accent>the market</Accent></>} href="/insights" linkLabel="All insights" />
+              <SectionHead dark eyebrow="Latest insights" title={<>Thinking ahead of <Accent>the market</Accent></>} href="/insights" linkLabel="All insights" />
               <div className="flex flex-wrap gap-6">
                 <Link href={`/insights/${lead.slug}`} className="flex min-w-0 flex-[999_1_520px] flex-col gap-5 text-ivory no-underline">
                   <Picture src={lead.imageUrl} alt={lead.title} label="[FEATURE IMAGE]" className="h-80" dark />
@@ -160,7 +158,7 @@ export default async function HomePage() {
             Bring us the hard question. We’ll bring a <span className="italic text-gold-ink">clear answer.</span>
           </h2>
           <div className="flex flex-[1_1_280px] flex-wrap gap-3">
-            <Button href="/contact">Book a consultation</Button>
+            <Button href="/contact">Request a meeting</Button>
             <Button variant="outline" href="/contact">
               Contact us
             </Button>

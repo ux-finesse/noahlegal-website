@@ -30,7 +30,7 @@ export default function Footer({ settings, areas }: { settings: Settings; areas:
             <span className="mb-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-ivory">Firm</span>
             <Link href="/firm" className="text-muted-light no-underline">About</Link>
             <Link href="/people" className="text-muted-light no-underline">Our People</Link>
-            <Link href="/insights" className="text-muted-light no-underline">Insights</Link>
+            <Link href="/insights" className="text-muted-light no-underline">Latest insights</Link>
             <Link href="/careers" className="text-muted-light no-underline">Careers</Link>
             <Link href="/contact" className="text-muted-light no-underline">Contact</Link>
           </nav>

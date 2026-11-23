@@ -13,7 +13,7 @@ type Area = { title: string; slug: string };
 const links = [
   { href: "/firm", label: "The Firm" },
   { href: "/people", label: "Our People" },
-  { href: "/insights", label: "Insights" },
+  { href: "/insights", label: "Latest insights" },
   { href: "/careers", label: "Careers" },
 ];
 
@@ -100,7 +100,7 @@ export default function Header({ areas }: { areas: Area[] }) {
         </nav>
 
         <Button variant="outline-gold" size="md" href="/contact" className="hidden tracking-[0.04em] lg:inline-flex">
-          Book a consultation
+          Request a meeting
         </Button>
 
         <button
@@ -136,7 +136,7 @@ export default function Header({ areas }: { areas: Area[] }) {
             </Link>
           ))}
           <Button variant="gold" href="/contact" className="mt-6 w-full">
-            Book a consultation
+            Request a meeting
           </Button>
         </nav>
       )}

@@ -6,7 +6,7 @@ import { NewsletterForm } from "@/components/forms";
 import { Accent } from "@/components/ui";
 import { getInsights } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Insights" };
+export const metadata: Metadata = { title: "Latest insights" };
 
 export default async function InsightsPage() {
   const insights = await getInsights();
@@ -14,7 +14,7 @@ export default async function InsightsPage() {
     <>
       <NavyHeader>
         <div className="container-site pb-28 pt-16 lg:pt-24">
-          <p className="eyebrow mb-6 text-gold">Insights</p>
+          <p className="eyebrow mb-6 text-gold">Latest insights</p>
           <h1 className="display text-[clamp(44px,6vw,88px)]">
             Thinking ahead of <Accent>the market.</Accent>
           </h1>
