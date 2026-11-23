@@ -45,11 +45,29 @@ const areas: [string, string, string][] = [
   ["Estate Planning", "estate-planning", "Wills, trusts, succession planning and the administration of estates for individuals and families."],
 ];
 
+// Sample photos (free Unsplash licence) — replace with the firm's own images in Sanity.
+const areaImages: Record<string, string> = {
+  "banking-finance-capital-markets": "photo-1486406146926-c627a92ad1ab",
+  "corporate-commercial": "photo-1758518731462-d091b0b4ed0d",
+  "corporate-governance-regulatory-compliance": "photo-1450101499163-c8848c66ca85",
+  "dispute-resolution-arbitration": "photo-1589829545856-d10d557cf95f",
+  "data-protection-privacy": "photo-1563986768609-322da13575f3",
+  "energy-natural-resources": "photo-1473341304170-971dccb5ac1e",
+  "labour-employment": "photo-1521791136064-7986c2920216",
+  "maritime-shipping": "photo-1494412574643-ff11b0a5c1c3",
+  taxation: "photo-1554224155-6726b3ff858f",
+  "technology-media-telecoms": "photo-1742534620800-fc7caae0dd45",
+  "intellectual-property": "photo-1764737740462-2a310c7b2c39",
+  "real-estate-infrastructure": "photo-1580239808463-daf9766788a7",
+  "estate-planning": "photo-1534768654272-e97681c3a2c7",
+};
+
 export const fallbackPracticeAreas: PracticeArea[] = areas.map(([title, slug, summary], i) => ({
   title,
   slug,
   summary,
   featured: i < 6,
+  imageUrl: areaImages[slug] ? `https://images.unsplash.com/${areaImages[slug]}?auto=format&fit=crop&w=1200&q=70` : undefined,
   body: [
     block(`${summary} We act for local and international clients, combining technical depth with a clear view of the commercial outcome.`, "normal", slug + "1"),
     block("How we help", "h2", slug + "2"),

@@ -89,6 +89,7 @@ export function Picture({
   className,
   dark = false,
   sizes = "(min-width: 1024px) 50vw, 100vw",
+  imgClassName = "",
 }: {
   src?: string;
   alt: string;
@@ -96,11 +97,13 @@ export function Picture({
   className: string;
   dark?: boolean;
   sizes?: string;
+  /** Extra classes for the <img>, e.g. a hover zoom. */
+  imgClassName?: string;
 }) {
   if (src) {
     return (
       <span className={`relative block overflow-hidden rounded-md ${className}`}>
-        <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
+        <Image src={src} alt={alt} fill sizes={sizes} className={`object-cover ${imgClassName}`} />
       </span>
     );
   }

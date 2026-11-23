@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import { Accent, Picture, SectionHead } from "@/components/ui";
 import { formatDate, getInsights, getPeople, getPracticeAreas, getSettings } from "@/lib/content";
 import Button, { ArrowLink } from "@/components/Button";
+import { PracticeCard, practiceGrid } from "@/components/PracticeCard";
 
 export default async function HomePage() {
   const [areas, people, insights, settings] = await Promise.all([getPracticeAreas(), getPeople(), getInsights(), getSettings()]);
@@ -71,19 +72,9 @@ export default async function HomePage() {
         <section className="bg-sand">
           <div className="container-site py-28">
             <SectionHead eyebrow="Expertise" title={<>Where we <Accent gold={false}>practise</Accent></>} href="/expertise" linkLabel="All practice areas" />
-            <div className="flex flex-wrap border-t border-line">
-              {featuredAreas.map((a, i) => (
-                <Link
-                  key={a.slug}
-                  href={`/expertise/${a.slug}`}
-                  className="flex min-w-0 flex-[1_1_360px] gap-6 border-b border-line py-8 pr-6 text-navy no-underline"
-                >
-                  <span className="pt-1.5 font-serif text-lg text-gold-ink">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="flex flex-col gap-2.5">
-                    <span className="font-serif text-[28px] leading-[1.15]">{a.title}</span>
-                    {a.summary && <span className="text-[15px] leading-relaxed text-muted">{a.summary}</span>}
-                  </span>
-                </Link>
+            <div className={practiceGrid}>
+              {featuredAreas.map((a) => (
+                <PracticeCard key={a.slug} area={a} />
               ))}
             </div>
           </div>
