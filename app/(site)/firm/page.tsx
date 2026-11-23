@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import NavyHeader from "@/components/NavyHeader";
 import { Accent, Picture } from "@/components/ui";
-import { getPeople, getPracticeAreas, getSettings } from "@/lib/content";
+import { getPeople, getSettings } from "@/lib/content";
 import Button from "@/components/Button";
 
 export const metadata: Metadata = { title: "The Firm" };
@@ -15,14 +15,8 @@ const values = [
 ];
 
 export default async function FirmPage() {
-  const [settings, areas, people] = await Promise.all([getSettings(), getPracticeAreas(), getPeople()]);
+  const [settings, people] = await Promise.all([getSettings(), getPeople()]);
   const mp = people.find((p) => p.role === "Managing Partner");
-  const stats = [
-    [settings.foundedYear, "Founded"],
-    [settings.lawyerCount, "Lawyers"],
-    [areas.length ? String(areas.length) : "", "Practice areas"],
-    [settings.officeCount, "Offices"],
-  ];
 
   return (
     <>
@@ -65,15 +59,6 @@ export default async function FirmPage() {
               ))}
             </div>
           </div>
-        </section>
-
-        <section aria-label="Firm at a glance" className="container-site flex flex-wrap gap-x-6 gap-y-10 py-28">
-          {stats.filter(([n]) => n).map(([n, l]) => (
-            <div key={l} className="flex flex-[1_1_240px] flex-col gap-2 border-t border-navy pt-6">
-              <span className="font-serif text-[64px] leading-none">{n}</span>
-              <span className="text-[15px] text-muted">{l}</span>
-            </div>
-          ))}
         </section>
 
         <section className="on-navy bg-navy text-ivory">
