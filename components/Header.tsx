@@ -52,11 +52,13 @@ export default function Header({ areas }: { areas: Area[] }) {
   return (
     <div className="on-navy relative z-20 border-b border-ivory/15 text-ivory">
       <div className="container-wide flex items-center justify-between gap-5 py-5 lg:py-6">
+        {/* Logo and nav sit together on the left, split by a thin divider. */}
+        <div className="flex min-w-0 items-center gap-10">
         <Link href="/" aria-label="NOAH LEGAL — home" className="block shrink-0">
           <Image src="/media/logo.svg" alt="NOAH LEGAL" width={119} height={52} priority className="h-11 w-auto lg:h-[42px]" />
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-8 text-[15px] font-medium lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-8 whitespace-nowrap border-l border-ivory/20 pl-10 text-[15px] font-medium xl:flex">
           <div ref={menuRef} className="relative" onMouseEnter={() => setExpOpen(true)} onMouseLeave={() => setExpOpen(false)}>
             <button
               type="button"
@@ -98,14 +100,15 @@ export default function Header({ areas }: { areas: Area[] }) {
             </Link>
           ))}
         </nav>
+        </div>
 
-        <Button variant="outline-gold" size="md" href="/contact" className="hidden tracking-[0.04em] lg:inline-flex">
+        <Button variant="outline-gold" size="md" href="/contact" className="hidden whitespace-nowrap tracking-[0.04em] xl:inline-flex">
           Request a meeting
         </Button>
 
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center xl:hidden"
           aria-expanded={mobileOpen}
           aria-controls="mobile-menu"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -116,7 +119,7 @@ export default function Header({ areas }: { areas: Area[] }) {
       </div>
 
       {mobileOpen && (
-        <nav id="mobile-menu" aria-label="Mobile" className="container-wide border-t border-ivory/15 bg-navy pb-8 lg:hidden">
+        <nav id="mobile-menu" aria-label="Mobile" className="container-wide border-t border-ivory/15 bg-navy pb-8 xl:hidden">
           <details className="border-b border-ivory/10">
             <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between text-lg">Expertise</summary>
             <div className="flex flex-col pb-3">
