@@ -158,8 +158,8 @@ export default function JobsList({ jobs }: { jobs: Job[] }) {
             </div>
 
             <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-line bg-ivory px-6 py-5 sm:px-10">
-              <span className="text-sm text-muted">Questions? careers@noahlegal.com</span>
-              <Button href={job.applyUrl || "mailto:careers@noahlegal.com"}>Apply for this role</Button>
+              <span className="text-sm text-muted">Questions? careers@noahlegal.org</span>
+              <Button href={job.applyUrl || "mailto:careers@noahlegal.org"}>Apply for this role</Button>
             </footer>
           </aside>
         </div>

@@ -14,9 +14,9 @@ const block = (text: string, style: "normal" | "h2" = "normal", key = text.slice
 });
 
 export const fallbackSettings: Settings = {
-  address: "14 Admiralty Way, Lekki Phase 1\nLagos, Nigeria",
-  phone: "+234 800 000 0000",
-  email: "hello@noahlegal.com",
+  address: "97 Adeola Odeku Street, 1st & 2nd Floor\nVictoria Island, Lagos",
+  phone: "+234 803 365 7488",
+  email: "hello@noahlegal.org",
   hours: "Mon – Fri, 8:00 – 17:00 WAT",
   linkedin: "#",
   instagram: "#",
@@ -103,7 +103,7 @@ export const fallbackPeople: Person[] = team.map(([name, role, bar, practiceSlug
     shortBio,
     barAdmission: bar,
     featured: i < 4,
-    email: `${name.split(" ")[0].toLowerCase()}@noahlegal.com`,
+    email: `${name.split(" ")[0].toLowerCase()}@noahlegal.org`,
     bio: [
       block(`${name} is a ${role.toLowerCase()} at NOAH LEGAL. ${shortBio}`, "normal", `pb${i}a`),
       block("Before joining the firm, they practised with leading commercial firms in Lagos and are a member of the Nigerian Bar Association.", "normal", `pb${i}b`),
@@ -334,7 +334,7 @@ export const fallbackJobs: Job[] = [
     type: "Full-time",
     experience: "5–7 years’ post-call",
     closingDate: "2026-12-15",
-    applyUrl: "mailto:careers@noahlegal.com?subject=Senior%20Associate%20%E2%80%94%20Banking%20%26%20Finance",
+    applyUrl: "mailto:careers@noahlegal.org?subject=Senior%20Associate%20%E2%80%94%20Banking%20%26%20Finance",
     summary:
       "We are looking for a senior associate to run lending and project finance transactions day to day, working closely with partners and clients.",
     description: [
@@ -363,7 +363,7 @@ export const fallbackJobs: Job[] = [
     type: "Full-time",
     experience: "2–4 years’ post-call",
     closingDate: "2026-12-01",
-    applyUrl: "mailto:careers@noahlegal.com?subject=Associate%20%E2%80%94%20Dispute%20Resolution",
+    applyUrl: "mailto:careers@noahlegal.org?subject=Associate%20%E2%80%94%20Dispute%20Resolution",
     summary: "Join our disputes team working on commercial litigation and arbitration for corporate and financial-institution clients.",
     description: [
       block("You will support partners on commercial claims from first instructions through to hearing, in court and in arbitration.", "normal", "jd2a"),
@@ -388,7 +388,7 @@ export const fallbackJobs: Job[] = [
     location: "Lagos",
     type: "Internship",
     experience: "Recent Law School graduates",
-    applyUrl: "mailto:careers@noahlegal.com?subject=Legal%20Intern%20%2F%20NYSC",
+    applyUrl: "mailto:careers@noahlegal.org?subject=Legal%20Intern%20%2F%20NYSC",
     summary: "A structured placement rotating through our transactional and disputes teams.",
     description: [block("Interns and corps members spend time in at least two practice groups and work on live matters under supervision.", "normal", "jd3a")],
     responsibilities: ["Legal research and first drafts", "Support on due diligence and filings", "Attend client meetings and hearings"],
@@ -403,7 +403,7 @@ export const fallbackJobs: Job[] = [
     type: "Full-time",
     experience: "3+ years in professional services marketing or BD",
     closingDate: "2026-11-30",
-    applyUrl: "mailto:careers@noahlegal.com?subject=Business%20Development%20Executive",
+    applyUrl: "mailto:careers@noahlegal.org?subject=Business%20Development%20Executive",
     summary: "Help the firm win and grow client relationships through pitches, events and content.",
     description: [block("You will work with partners to plan business development activity, prepare pitches and run client events.", "normal", "jd4a")],
     responsibilities: ["Prepare pitch documents and credentials", "Coordinate client events and seminars", "Manage the firm’s CRM and directory submissions", "Support the insights and newsletter programme"],

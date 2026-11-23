@@ -84,9 +84,9 @@ export default async function CareersPage() {
             <h2 className="display mb-4 text-[clamp(36px,4.6vw,60px)] leading-[1.05]">
               Don’t see your role? <span className="italic text-gold-ink">Write to us anyway.</span>
             </h2>
-            <p className="text-[17px] leading-relaxed text-muted">Send your CV and a short note to [careers@noahlegal.com].</p>
+            <p className="text-[17px] leading-relaxed text-muted">Send your CV and a short note to careers@noahlegal.org.</p>
           </div>
-          <Button href="mailto:careers@noahlegal.com">Send your CV</Button>
+          <Button href="mailto:careers@noahlegal.org">Send your CV</Button>
         </section>
       </main>
     </>
