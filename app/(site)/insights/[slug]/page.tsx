@@ -8,9 +8,10 @@ import NavyHeader from "@/components/NavyHeader";
 import PortableBody from "@/components/PortableBody";
 import ReadingProgress from "@/components/ReadingProgress";
 import { NewsletterForm } from "@/components/forms";
-import { formatDate, getInsight, getInsights } from "@/lib/content";
+import { fill } from "@/lib/copy";
+import { formatDate, getCopy, getInsight, getInsights } from "@/lib/content";
 import Button, { ArrowLink } from "@/components/Button";
-import { Picture } from "@/components/ui";
+import { Picture, Rich } from "@/components/ui";
 import { ArrowRight } from "@/components/icons";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -40,7 +41,7 @@ function initials(name: string) {
 /** Simple, single-column reading page (modelled on the "Article — Simple" design). */
 export default async function InsightPage({ params }: Props) {
   const { slug } = await params;
-  const [insight, all] = await Promise.all([getInsight(slug), getInsights()]);
+  const [insight, all, copy] = await Promise.all([getInsight(slug), getInsights(), getCopy()]);
   if (!insight) notFound();
   // Related: same practice area first, topped up with the latest others so there are always 3.
   const others = all.filter((i) => i.slug !== slug);
@@ -59,7 +60,7 @@ export default async function InsightPage({ params }: Props) {
       <main>
         <article id="article" className="mx-auto max-w-[1024px] px-6 pb-24 pt-[72px] text-lg leading-[1.75] text-[#2A3350]">
           <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap gap-2 text-xs text-muted">
-            <Link href="/insights" className="text-muted no-underline">Latest insights</Link>
+            <Link href="/insights" className="text-muted no-underline">{copy.insightsEyebrow}</Link>
             {insight.practice && (
               <>
                 <span aria-hidden="true">/</span>
@@ -145,7 +146,7 @@ export default async function InsightPage({ params }: Props) {
           )}
 
           <p className="mt-12 border-t border-[#DCD8CE] pt-5 text-[13px] leading-relaxed text-muted">
-            This article is for general information only and is not legal advice.
+            {copy.articleDisclaimer}
           </p>
 
           {(prev || next) && (
@@ -185,11 +186,11 @@ export default async function InsightPage({ params }: Props) {
             <div className="container-site py-24 lg:py-[104px]">
               <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
                 <h2 id="more-heading" className="display text-[clamp(40px,4.4vw,60px)]">
-                  More on <span className="italic text-gold-ink">{samePractice.length ? insight.practice?.title : "this topic"}</span>
+                  <Rich text={fill(copy.articleMoreTitle, { topic: (samePractice.length && insight.practice?.title) || "this topic" })} accent="ink" />
                 </h2>
                 <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-                  <Button href="/contact">Speak with a partner</Button>
-                  <ArrowLink href="/insights">All insights</ArrowLink>
+                  <Button href="/contact">{copy.articleMoreButton}</Button>
+                  <ArrowLink href="/insights">{copy.homeInsightsLink}</ArrowLink>
                 </div>
               </div>
               <div className="flex flex-wrap gap-6">
@@ -209,7 +210,7 @@ export default async function InsightPage({ params }: Props) {
 
         <section aria-label="Subscribe" className="container-site flex flex-wrap items-center gap-x-20 gap-y-8 py-[88px]">
           <h2 className="display min-w-0 flex-[999_1_480px] text-[clamp(32px,3.6vw,48px)] leading-[1.1]">
-            Get insights like this <span className="italic text-gold-ink">in your inbox.</span>
+            <Rich text={copy.articleNewsletterTitle} accent="ink" />
           </h2>
           <div className="min-w-0 flex-[1_1_380px]">
             <NewsletterForm tone="light" />

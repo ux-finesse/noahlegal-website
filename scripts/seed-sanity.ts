@@ -11,6 +11,7 @@
  */
 import { createClient } from "@sanity/client";
 
+import { defaultCopy } from "../lib/copy";
 import { fallbackInsights, fallbackJobs, fallbackPeople, fallbackPracticeAreas, fallbackSettings } from "../lib/fallback";
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
@@ -47,6 +48,18 @@ async function main() {
 
   tx.createOrReplace({ _id: "siteSettings", _type: "siteSettings", ...fallbackSettings });
 
+  // Page text: only created if missing, so edits made in Studio are never overwritten.
+  tx.createIfNotExists({
+    _id: "pageCopy",
+    _type: "pageCopy",
+    ...Object.fromEntries(
+      Object.entries(defaultCopy).map(([k, v]) => [
+        k,
+        Array.isArray(v) ? v.map((item, i) => (typeof item === "string" ? item : { _type: "item", _key: `i${i}`, ...item })) : v,
+      ]),
+    ),
+  });
+
   fallbackPracticeAreas.forEach((a, i) =>
     tx.createOrReplace({
       _id: areaId(a.slug),
@@ -57,6 +70,7 @@ async function main() {
       summary: a.summary,
       featured: !!a.featured,
       body: a.body,
+      experience: a.experience?.map((m, j) => ({ _type: "matter", _key: `m${j}`, ...m })),
     }),
   );
 

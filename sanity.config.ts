@@ -20,6 +20,7 @@ export default defineConfig({
           .title("Content")
           .items([
             S.listItem().title("Site settings").id("siteSettings").child(S.document().schemaType("siteSettings").documentId("siteSettings")),
+            S.listItem().title("Page text").id("pageCopy").child(S.document().schemaType("pageCopy").documentId("pageCopy")),
             S.divider(),
             S.documentTypeListItem("insight").title("Insights"),
             S.documentTypeListItem("person").title("People"),

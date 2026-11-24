@@ -14,10 +14,12 @@ const block = (text: string, style: "normal" | "h2" = "normal", key = text.slice
 });
 
 export const fallbackSettings: Settings = {
-  address: "97 Adeola Odeku Street, 1st & 2nd Floor\nVictoria Island, Lagos",
+  address: "97 Adeola Odeku Street, 1st Floor\nVictoria Island, Lagos",
   phone: "+234 803 365 7488",
-  email: "hello@noahlegal.org",
+  email: "enquiry@noahlegal.org",
   hours: "Mon – Fri, 8:00 – 17:00 WAT",
+  mapEmbedUrl:
+    "https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d495.5896990762456!2d3.409159084763639!3d6.430313927305855!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1s97%20adeola%20odeku%20street%201st%20%26%202nd%20floor%20victoria%20island%20lagos!5e0!3m2!1sen!2sng!4v1795511547074!5m2!1sen!2sng",
   linkedin: "#",
   instagram: "#",
   x: "#",
@@ -59,10 +61,67 @@ const areaImages: Record<string, string> = {
   "technology-media-telecoms": "photo-1742534620800-fc7caae0dd45",
   "intellectual-property": "photo-1764737740462-2a310c7b2c39",
   "real-estate-infrastructure": "photo-1580239808463-daf9766788a7",
-  "estate-planning": "photo-1534768654272-e97681c3a2c7",
+  "estate-planning": "photo-1572727850654-f50a7ead20df", // Octagon towers, Victoria Island, Lagos — Olawale Munna
+};
+
+// FICTIONAL sample matters for each practice — replace with the firm's real experience in Sanity.
+const areaExperience: Record<string, [string, string][]> = {
+  "banking-finance-capital-markets": [
+    ["Advised a consortium of Nigerian banks on a NGN 120 billion syndicated term loan to a leading cement manufacturer.", "Finance"],
+    ["Acted for the issuer on a NGN 50 billion series of corporate bonds listed on FMDQ.", "Capital Markets"],
+  ],
+  "corporate-commercial": [
+    ["Advised a pan-African investor on the acquisition of a majority stake in a Lagos-based logistics group.", "M&A"],
+    ["Structured a joint venture between a Nigerian conglomerate and a European food manufacturer.", "Joint Ventures"],
+  ],
+  "corporate-governance-regulatory-compliance": [
+    ["Led a board governance review for a listed insurer ahead of new regulatory requirements.", "Governance"],
+    ["Advised a fintech on securing its licence and ongoing compliance with the Central Bank of Nigeria.", "Regulatory"],
+  ],
+  "dispute-resolution-arbitration": [
+    ["Represented an oil services company in an ICC arbitration over a USD 40 million contract claim.", "Arbitration"],
+    ["Successfully defended a bank in a multi-party commercial suit before the Federal High Court.", "Litigation"],
+  ],
+  "data-protection-privacy": [
+    ["Built a data protection compliance programme for a retail bank with over two million customers.", "Compliance"],
+    ["Advised a health-tech platform on its response to a reportable data breach.", "Breach Response"],
+  ],
+  "energy-natural-resources": [
+    ["Advised developers on licensing and financing a 50MW solar project in northern Nigeria.", "Power"],
+    ["Acted for an indigenous operator on the acquisition of a marginal oil field interest.", "Oil & Gas"],
+  ],
+  "labour-employment": [
+    ["Advised a multinational on a nationwide restructuring affecting more than 600 employees.", "Restructuring"],
+    ["Led a confidential workplace investigation for the board of a financial institution.", "Investigations"],
+  ],
+  "maritime-shipping": [
+    ["Secured the arrest of a vessel in Lagos to recover a USD 3 million charter hire claim.", "Shipping"],
+    ["Advised a lender on the financing of a fleet of offshore support vessels.", "Ship Finance"],
+  ],
+  taxation: [
+    ["Advised a telecoms group on the tax structure of its regional reorganisation.", "Tax Structuring"],
+    ["Represented a manufacturer in a successful appeal before the Tax Appeal Tribunal.", "Tax Disputes"],
+  ],
+  "technology-media-telecoms": [
+    ["Advised a payments company on its switching and processing licence application.", "Fintech"],
+    ["Negotiated content licensing agreements for a regional streaming platform.", "Media"],
+  ],
+  "intellectual-property": [
+    ["Managed the trademark portfolio of a consumer goods brand across ten African markets.", "Trademarks"],
+    ["Obtained injunctions against counterfeit distributors for a beverages company.", "Enforcement"],
+  ],
+  "real-estate-infrastructure": [
+    ["Advised on the land acquisition and development agreements for a mixed-use project in Lekki.", "Real Estate"],
+    ["Acted for a state government on a public–private partnership for a toll road concession.", "Infrastructure"],
+  ],
+  "estate-planning": [
+    ["Designed a family trust and succession plan for a second-generation business family.", "Trusts"],
+    ["Administered a complex estate with assets in Nigeria and the United Kingdom.", "Probate"],
+  ],
 };
 
 export const fallbackPracticeAreas: PracticeArea[] = areas.map(([title, slug, summary], i) => ({
+  experience: (areaExperience[slug] ?? []).map(([s, tag]) => ({ summary: s, tag })),
   title,
   slug,
   summary,
@@ -80,9 +139,14 @@ const practice = (slug: string) => {
   return { title: a.title, slug: a.slug };
 };
 
-// Fictional sample people.
+// Sample people. Ijeome Ogbuigwa is the firm's real Senior Partner; the others are FICTIONAL placeholders.
+// Her practice areas, year of call and bio below are still placeholders — replace with confirmed details.
+const portraits: Record<string, string> = {
+  "Ijeome Ogbuigwa": "/media/people/ijeome-ogbuigwa.jpg",
+};
+
 const team: [string, string, string, string[], string][] = [
-  ["Adaora Nwachukwu", "Managing Partner", "2001", ["energy-natural-resources", "corporate-commercial"], "Leads the firm and its energy practice, advising sponsors and lenders on power and infrastructure projects."],
+  ["Ijeome Ogbuigwa", "Senior Partner", "", ["energy-natural-resources", "corporate-commercial"], "Leads the firm and its senior client relationships."],
   ["Olumide Adeyemi", "Partner", "2005", ["banking-finance-capital-markets", "data-protection-privacy"], "Advises banks and fintechs on lending, payments regulation and data protection."],
   ["Folake Ogunleye", "Partner", "2006", ["corporate-governance-regulatory-compliance", "taxation"], "Works with boards and finance teams on governance, regulatory filings and tax."],
   ["Kelechi Nwosu", "Partner", "2008", ["dispute-resolution-arbitration", "maritime-shipping"], "Represents clients in commercial arbitration, litigation and maritime claims."],
@@ -98,6 +162,7 @@ export const fallbackPeople: Person[] = team.map(([name, role, bar, practiceSlug
     name,
     slug: name.toLowerCase().replace(/[^a-z]+/g, "-"),
     role,
+    portraitUrl: portraits[name],
     practice: practices[0].title,
     practices,
     shortBio,
@@ -106,7 +171,10 @@ export const fallbackPeople: Person[] = team.map(([name, role, bar, practiceSlug
     email: `${name.split(" ")[0].toLowerCase()}@noahlegal.org`,
     bio: [
       block(`${name} is a ${role.toLowerCase()} at NOAH LEGAL. ${shortBio}`, "normal", `pb${i}a`),
-      block("Before joining the firm, they practised with leading commercial firms in Lagos and are a member of the Nigerian Bar Association.", "normal", `pb${i}b`),
+      // Invented background is only used for the fictional placeholders, never for real people.
+      ...(portraits[name]
+        ? []
+        : [block("Before joining the firm, they practised with leading commercial firms in Lagos and are a member of the Nigerian Bar Association.", "normal", `pb${i}b`)]),
     ],
   };
 });

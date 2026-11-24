@@ -1,13 +1,14 @@
 import Link from "next/link";
 
 import Header from "@/components/Header";
-import { Accent, Picture, SectionHead } from "@/components/ui";
-import { formatDate, getInsights, getPeople, getPracticeAreas, getSettings } from "@/lib/content";
+import { Picture, Rich, SectionHead } from "@/components/ui";
+import { menuInsights, navLabels } from "@/components/NavyHeader";
+import { formatDate, getCopy, getInsights, getPeople, getPracticeAreas, getSettings } from "@/lib/content";
 import Button, { ArrowLink } from "@/components/Button";
 import { PracticeCard, practiceGrid } from "@/components/PracticeCard";
 
 export default async function HomePage() {
-  const [areas, people, insights, settings] = await Promise.all([getPracticeAreas(), getPeople(), getInsights(), getSettings()]);
+  const [areas, people, insights, settings, copy] = await Promise.all([getPracticeAreas(), getPeople(), getInsights(), getSettings(), getCopy()]);
   const featuredAreas = (areas.filter((a) => a.featured).length ? areas.filter((a) => a.featured) : areas).slice(0, 6);
   const featuredPeople = (people.filter((p) => p.featured).length ? people.filter((p) => p.featured) : people).slice(0, 4);
   const [lead, ...rest] = [...insights.filter((i) => i.featured), ...insights.filter((i) => !i.featured)];
@@ -30,19 +31,21 @@ export default async function HomePage() {
           className="absolute inset-0 bg-[linear-gradient(180deg,rgba(22,33,61,0.72)_0%,rgba(22,33,61,0.45)_45%,rgba(22,33,61,0.85)_100%)]"
         />
         <div className="relative z-10 flex min-h-[820px] flex-col">
-          <Header areas={areas} />
+          <Header areas={areas} labels={navLabels(copy)} insights={menuInsights(insights)} />
           <div id="main" className="container-site mt-auto pb-[120px] pt-24">
             <div className="max-w-[720px]">
-              <h1 className="display text-[clamp(52px,7vw,104px)] leading-[0.98]">Clear counsel.</h1>
+              <h1 className="display text-[clamp(52px,7vw,104px)] leading-[0.98]">
+                <Rich text={copy.homeHeroTitle} />
+              </h1>
               <p className="mt-8 max-w-[560px] text-lg leading-relaxed text-muted-light">
-                NOAH LEGAL advises businesses, lenders and investors on the transactions, disputes and regulation that shape their growth.
+                {copy.homeHeroIntro}
               </p>
               <div className="mt-10 flex flex-wrap gap-3">
                 <Button variant="gold" href="/firm">
-                  About us
+                  {copy.homeHeroPrimary}
                 </Button>
                 <Button variant="outline-light" href="/expertise">
-                  Our expertise
+                  {copy.homeHeroSecondary}
                 </Button>
               </div>
             </div>
@@ -54,15 +57,15 @@ export default async function HomePage() {
         {/* FIRM INTRO */}
         <section className="container-site flex flex-wrap gap-x-20 gap-y-12 py-28">
           <div className="min-w-0 flex-[1_1_300px]">
-            <p className="eyebrow text-gold-ink">The Firm</p>
+            <p className="eyebrow text-gold-ink">{copy.homeFirmEyebrow}</p>
           </div>
           <div className="min-w-0 flex-[999_1_560px]">
             <h2 className="display mb-8 text-[clamp(34px,4vw,52px)] leading-[1.12] tracking-[-0.01em]">
-              We take on complex matters and make them <Accent gold={false}>simple to act on</Accent> — with discretion, rigour and a commercial eye.
+              <Rich text={copy.homeFirmStatement} accent="plain" />
             </h2>
             <p className="text-[17px] leading-[1.7] text-muted">{settings.firmIntro}</p>
             <ArrowLink href="/firm" className="mt-7">
-              About the firm
+              {copy.homeFirmLink}
             </ArrowLink>
           </div>
         </section>
@@ -71,7 +74,7 @@ export default async function HomePage() {
         {featuredAreas.length > 0 && (
         <section className="bg-sand">
           <div className="container-site py-28">
-            <SectionHead eyebrow="Expertise" title={<>Where we <Accent gold={false}>practise</Accent></>} href="/expertise" linkLabel="All practice areas" />
+            <SectionHead eyebrow={copy.homeExpertiseEyebrow} title={<Rich text={copy.homeExpertiseTitle} accent="plain" />} href="/expertise" linkLabel={copy.homeExpertiseLink} />
             <div className={practiceGrid}>
               {featuredAreas.map((a) => (
                 <PracticeCard key={a.slug} area={a} />
@@ -84,7 +87,7 @@ export default async function HomePage() {
         {/* PEOPLE */}
         {featuredPeople.length > 0 && (
         <section className="container-site py-28">
-          <SectionHead eyebrow="Our People" title={<>The <Accent gold={false}>counsel</Accent> behind the work</>} href="/people" linkLabel="All lawyers" />
+          <SectionHead eyebrow={copy.homePeopleEyebrow} title={<Rich text={copy.homePeopleTitle} accent="plain" />} href="/people" linkLabel={copy.homePeopleLink} />
           <div className="flex flex-wrap gap-x-6 gap-y-8">
             {featuredPeople.map((p) => (
               <Link key={p.slug} href={`/people/${p.slug}`} className="flex min-w-0 flex-[1_1_260px] flex-col gap-[18px] text-navy no-underline">
@@ -103,7 +106,7 @@ export default async function HomePage() {
         {lead && (
           <section className="on-navy bg-navy text-ivory">
             <div className="container-site py-28">
-              <SectionHead dark eyebrow="Latest insights" title={<>Thinking ahead of <Accent>the market</Accent></>} href="/insights" linkLabel="All insights" />
+              <SectionHead dark eyebrow={copy.homeInsightsEyebrow} title={<Rich text={copy.homeInsightsTitle} />} href="/insights" linkLabel={copy.homeInsightsLink} />
               <div className="flex flex-wrap gap-6">
                 <Link href={`/insights/${lead.slug}`} className="flex min-w-0 flex-[999_1_520px] flex-col gap-5 text-ivory no-underline">
                   <Picture src={lead.imageUrl} alt={lead.title} label="[FEATURE IMAGE]" className="h-80" dark />
@@ -133,7 +136,7 @@ export default async function HomePage() {
 
         {/* RECOGNITION — replace placeholders with real logos */}
         <section aria-label="Memberships and recognition" className="container-site flex flex-wrap items-center gap-x-12 gap-y-6 border-b border-[#D6D0C6] py-[72px]">
-          <p className="eyebrow flex-[1_1_200px] text-muted">Memberships &amp; recognition</p>
+          <p className="eyebrow flex-[1_1_200px] text-muted">{copy.homeRecognitionLabel}</p>
           <div className="flex flex-[999_1_640px] flex-wrap gap-4">
             {Array.from({ length: 5 }).map((_, i) => (
               <span key={i} className="flex h-14 flex-[1_1_140px] items-center justify-center border border-dashed border-[#B9B1A4] text-xs text-[#5E625F]">
@@ -146,12 +149,12 @@ export default async function HomePage() {
         {/* CTA */}
         <section className="container-site flex flex-wrap items-end gap-x-20 gap-y-12 py-32">
           <h2 className="display min-w-0 flex-[999_1_600px] text-[clamp(40px,5.4vw,76px)] leading-[1.02]">
-            Bring us the hard question. We’ll bring a <span className="italic text-gold-ink">clear answer.</span>
+            <Rich text={copy.homeCtaTitle} accent="ink" />
           </h2>
           <div className="flex flex-[1_1_280px] flex-wrap gap-3">
-            <Button href="/contact">Request a meeting</Button>
+            <Button href="/contact">{copy.ctaLabel}</Button>
             <Button variant="outline" href="/contact">
-              Contact us
+              {copy.homeCtaSecondary}
             </Button>
           </div>
         </section>

@@ -9,6 +9,7 @@ export type PracticeArea = {
   featured?: boolean;
   imageUrl?: string;
   body?: Body;
+  experience?: { summary: string; tag?: string }[];
 };
 
 export type PersonLite = {
@@ -71,6 +72,7 @@ export type Settings = {
   phone: string;
   email: string;
   hours: string;
+  mapEmbedUrl: string;
   linkedin?: string;
   instagram?: string;
   x?: string;
@@ -79,6 +81,8 @@ export type Settings = {
   officeCount: string;
   firmIntro: string;
   managingPartnerQuote: string;
+  firmImageUrl?: string;
+  firmImageAlt?: string;
   careersImageUrl?: string;
   careersImageAlt?: string;
 };

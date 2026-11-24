@@ -2,20 +2,20 @@ import type { Metadata } from "next";
 
 import NavyHeader from "@/components/NavyHeader";
 import PeopleDirectory from "@/components/PeopleDirectory";
-import { Accent, PageHero } from "@/components/ui";
-import { getPeople, getPracticeAreas } from "@/lib/content";
+import { PageHero, Rich } from "@/components/ui";
+import { getCopy, getPeople, getPracticeAreas } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Our People" };
 
 export default async function PeoplePage() {
-  const [people, areas] = await Promise.all([getPeople(), getPracticeAreas()]);
+  const [people, areas, copy] = await Promise.all([getPeople(), getPracticeAreas(), getCopy()]);
   return (
     <>
       <NavyHeader>
         <PageHero
-          eyebrow="Our People"
-          title={<>The <Accent>counsel</Accent> behind the work.</>}
-          intro="Partners, associates and specialists who stay with a matter from first call to close."
+          eyebrow={copy.peopleEyebrow}
+          title={<Rich text={copy.peopleTitle} />}
+          intro={copy.peopleIntro}
         />
       </NavyHeader>
       <main>

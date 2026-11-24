@@ -12,9 +12,12 @@ import {
   fallbackPracticeAreas,
   fallbackSettings,
 } from "./fallback";
+import { type Copy, defaultCopy } from "./copy";
 import type { Insight, InsightCard, Job, Person, PracticeArea, Settings } from "./types";
 
 // Sample: team meeting in a Lagos conference room — Ninthgrid on Unsplash (free licence).
+// Sample: spacious boardroom — Nastuh Abootalebi on Unsplash (free licence).
+const sampleFirmImage = "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2400&q=75";
 const sampleCareersImage = "https://images.unsplash.com/photo-1739298061707-cefee19941b7?auto=format&fit=crop&w=2000&q=70";
 
 /** Sanity returns null for empty fields; drop them so fallbacks still apply. */
@@ -49,12 +52,12 @@ const insightCard = groq`title, "slug": slug.current, kind, publishedAt, standfi
 
 export async function getSettings(): Promise<Settings> {
   const data = await fetchOr<Partial<Settings> | null>(
-    groq`*[_type == "siteSettings"][0]{..., "careersImageUrl": careersImage.asset->url, "careersImageAlt": careersImage.alt}`,
+    groq`*[_type == "siteSettings"][0]{..., "firmImageUrl": firmImage.asset->url, "firmImageAlt": firmImage.alt, "careersImageUrl": careersImage.asset->url, "careersImageAlt": careersImage.alt}`,
     {},
     null,
   );
   // The sample careers photo only shows while SAMPLE_CONTENT is on.
-  const sample = useSamples ? { careersImageUrl: sampleCareersImage } : {};
+  const sample = useSamples ? { firmImageUrl: sampleFirmImage, firmImageAlt: "Boardroom at the NOAH LEGAL office", careersImageUrl: sampleCareersImage } : {};
   return { ...fallbackSettings, ...sample, ...stripNulls(data ?? {}) };
 }
 
@@ -68,7 +71,7 @@ export function getPracticeAreas(): Promise<PracticeArea[]> {
 
 export function getPracticeArea(slug: string): Promise<PracticeArea | null> {
   return fetchOr(
-    groq`*[_type == "practiceArea" && slug.current == $slug][0]{title, "slug": slug.current, summary, "imageUrl": image.asset->url, body}`,
+    groq`*[_type == "practiceArea" && slug.current == $slug][0]{title, "slug": slug.current, summary, "imageUrl": image.asset->url, body, experience[]{summary, tag}}`,
     { slug },
     fallbackPracticeAreas.find((p) => p.slug === slug) ?? null,
   );
@@ -110,3 +113,12 @@ export function getJobs(): Promise<Job[]> {
 }
 
 export { formatDate } from "./format";
+
+/** All fixed wording on the site ("Page text" in Sanity). Anything left blank uses lib/copy.ts. */
+export async function getCopy(): Promise<Copy> {
+  const data = await fetchOr<Partial<Copy> | null>(groq`*[_type == "pageCopy"][0]`, {}, null);
+  const filled = Object.fromEntries(
+    Object.entries(data ?? {}).filter(([k, v]) => k in defaultCopy && v != null && !(typeof v === "string" && !v.trim()) && !(Array.isArray(v) && v.length === 0)),
+  ) as Partial<Copy>;
+  return { ...defaultCopy, ...filled };
+}

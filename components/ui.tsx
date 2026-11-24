@@ -49,6 +49,27 @@ export function PageHero({
   );
 }
 
+/**
+ * Renders copy from Sanity, turning *words in asterisks* into the italic accent style.
+ * accent: "gold" on navy backgrounds, "ink" (darker gold) on light ones, "plain" for italic only.
+ */
+export function Rich({ text, accent = "gold" }: { text: string; accent?: "gold" | "ink" | "plain" }) {
+  const color = accent === "gold" ? "text-gold" : accent === "ink" ? "text-gold-ink" : "";
+  return (
+    <>
+      {text.split(/(\*[^*]+\*)/g).map((part, i) =>
+        part.startsWith("*") && part.endsWith("*") && part.length > 2 ? (
+          <span key={i} className={`italic ${color}`}>
+            {part.slice(1, -1)}
+          </span>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
+
 export function Accent({ children, gold = true }: { children: React.ReactNode; gold?: boolean }) {
   return <span className={`italic ${gold ? "text-gold" : ""}`}>{children}</span>;
 }
@@ -115,13 +136,13 @@ export function Picture({
 }
 
 /** Grey closing band with a consultation button. `divider` adds a hairline on top when it follows another grey section. */
-export function CtaBand({ title, divider = false }: { title: React.ReactNode; divider?: boolean }) {
+export function CtaBand({ title, divider = false, buttonLabel = "Request a meeting" }: { title: React.ReactNode; divider?: boolean; buttonLabel?: string }) {
   return (
     <section className="bg-sand">
       <div className="container-site">
         <div className={`flex flex-wrap items-end gap-x-20 gap-y-10 py-28 ${divider ? "border-t border-line" : ""}`}>
           <h2 className="display min-w-0 flex-[999_1_600px] text-[clamp(36px,4.6vw,64px)] leading-[1.05]">{title}</h2>
-          <Button href="/contact">Request a meeting</Button>
+          <Button href="/contact">{buttonLabel}</Button>
         </div>
       </div>
     </section>
