@@ -74,15 +74,14 @@ function Group({ title, people, last = false }: { title: string; people: Person[
   return (
     <section aria-label={title} className={`container-site ${last ? "pt-24" : "pt-[72px]"}`}>
       <h2 className="mb-8 border-b border-line pb-4 font-serif text-4xl">{title}</h2>
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(min(240px,100%),1fr))] gap-x-6 gap-y-10">
+      <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
         {people.map((p) => (
           <Link key={p.slug} href={`/people/${p.slug}`} className="flex min-w-0 flex-col gap-4 text-navy no-underline">
-            <Picture src={p.portraitUrl} alt={`Portrait of ${p.name}`} label="[PORTRAIT]" className="aspect-[4/5]" sizes="(min-width: 1024px) 25vw, 100vw" />
+            <Picture src={p.portraitUrl} alt={`Portrait of ${p.name}`} label="[PORTRAIT]" className="aspect-[4/5]" sizes="(min-width: 1280px) 20vw, (min-width: 768px) 33vw, 100vw" />
             <span className="flex flex-col gap-1">
               <span className="font-serif text-2xl">{p.name}</span>
               <span className="text-sm text-muted">
                 {p.role}
-                {p.practice ? ` · ${p.practice}` : ""}
               </span>
             </span>
           </Link>
