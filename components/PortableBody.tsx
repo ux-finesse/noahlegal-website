@@ -5,7 +5,7 @@ import type { Body } from "@/lib/types";
 const components: PortableTextComponents = {
   block: {
     normal: ({ children }) => <p className="mb-7">{children}</p>,
-    h2: ({ children }) => <h2 className="mb-4 mt-12 text-xl font-semibold leading-snug text-navy">{children}</h2>,
+    h2: ({ children }) => <h2 className="mb-4 mt-12 font-serif text-[30px] font-normal leading-[1.2] tracking-[-0.01em] text-navy">{children}</h2>,
     h3: ({ children }) => <h3 className="mb-3 mt-10 text-lg font-semibold text-navy">{children}</h3>,
     blockquote: ({ children }) => <blockquote className="my-10 border-l-2 border-gold pl-8 font-serif text-3xl italic leading-snug text-navy">{children}</blockquote>,
   },
