@@ -29,7 +29,7 @@ const config: Config = {
         sans: ["Manrope", "system-ui", "sans-serif"],
       },
       maxWidth: {
-        site: "1280px",
+        site: "1600px", // one max width for every page, header and footer
       },
       letterSpacing: {
         eyebrow: "0.24em",
