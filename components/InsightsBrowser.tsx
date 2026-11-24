@@ -56,10 +56,18 @@ export default function InsightsBrowser({ insights }: { insights: InsightCard[] 
       )}
 
       {lead && (
-        <section aria-label="Featured" className="container-site pt-24">
-          <Link href={`/insights/${lead.slug}`} className="flex flex-wrap items-center gap-x-14 gap-y-10 text-navy no-underline">
-            <Picture src={lead.imageUrl} alt={lead.title} label="[FEATURED IMAGE]" className="h-[300px] min-w-0 flex-[999_1_560px] sm:h-[420px]" />
-            <span className="flex min-w-0 flex-[1_1_360px] flex-col gap-5">
+        <section aria-label="Featured" className={`container-site pt-24 ${rest.length > 0 ? "" : "pb-28"}`}>
+          {/* Image ~65%, text ~35% on desktop; stacked on smaller screens. */}
+          <Link href={`/insights/${lead.slug}`} className="group grid items-center gap-x-14 gap-y-10 text-navy no-underline lg:grid-cols-[minmax(0,13fr)_minmax(0,7fr)]">
+            <Picture
+              src={lead.imageUrl}
+              alt={lead.title}
+              label="[FEATURED IMAGE]"
+              className="aspect-[16/9] w-full lg:aspect-auto lg:h-[400px]"
+              imgClassName="transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+              sizes="(min-width: 1024px) 65vw, 100vw"
+            />
+            <span className="flex min-w-0 flex-col gap-5">
               <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-ink">
                 Featured · {lead.kind} · {formatDate(lead.publishedAt)}
               </span>
