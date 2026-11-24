@@ -10,7 +10,7 @@ export const person = defineType({
     defineField({
       name: "role",
       type: "string",
-      options: { list: ["Managing Partner", "Partner", "Senior Associate", "Associate", "Counsel", "Business Services"] },
+      options: { list: ["Senior Partner", "Partner", "Senior Associate", "Associate", "Counsel", "Business Services"] },
       validation: (r) => r.required(),
     }),
     defineField({ name: "order", title: "Display order", type: "number" }),
