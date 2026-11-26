@@ -26,7 +26,8 @@ export default async function ContactPage() {
         </div>
       </NavyHeader>
       <main>
-        <section className="container-site flex flex-wrap gap-x-24 gap-y-16 pb-28 pt-24">
+        {/* Form 60% / details 40% on desktop; stacked on smaller screens. */}
+        <section className="container-site grid gap-16 pb-28 pt-24 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-24">
           <ContactForm areas={areas.map((a) => a.title)} />
           <aside className="flex min-w-0 flex-[1_1_320px] flex-col gap-10">
             {details.map(([label, value]) => (
