@@ -9,7 +9,10 @@ export async function POST(req: Request) {
   if (!body || typeof body !== "object") {
     return NextResponse.json({ error: "Something went wrong. Please refresh and try again." }, { status: 400 });
   }
-  if (clean(body[HONEYPOT])) return NextResponse.json({ ok: true });
+  if (clean(body[HONEYPOT])) {
+    console.info("[subscribe] spam trap filled — not sent");
+    return NextResponse.json({ ok: true });
+  }
 
   const err = emailError(body.email);
   if (err) return NextResponse.json({ error: err, fields: { email: err } }, { status: 400 });

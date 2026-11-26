@@ -6,6 +6,7 @@ import { contactFieldError, contactFields, emailError, HONEYPOT, type ContactFie
 
 import Button from "./Button";
 import Select, { fieldClass } from "./Select";
+import { Toast, type ToastData } from "./Toast";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -31,8 +32,8 @@ function Honeypot() {
   return (
     <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
       <label>
-        Website
-        <input type="text" name={HONEYPOT} tabIndex={-1} autoComplete="off" />
+        Leave this field empty
+        <input type="text" name={HONEYPOT} tabIndex={-1} autoComplete="new-password" data-lpignore="true" data-1p-ignore="" />
       </label>
     </div>
   );
@@ -59,6 +60,7 @@ export function NewsletterForm({ tone = "dark" }: { tone?: "dark" | "light" }) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string>();
   const [touched, setTouched] = useState(false);
+  const [toast, setToast] = useState<ToastData | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const dark = tone === "dark";
   const id = `nl-email-${tone}-${useId().replace(/:/g, "")}`;
@@ -77,6 +79,7 @@ export function NewsletterForm({ tone = "dark" }: { tone?: "dark" | "light" }) {
     try {
       await post("/api/subscribe", data);
       setStatus("sent");
+      setToast({ tone: "success", title: "You’re subscribed", message: "Our latest insights will arrive in your inbox." });
     } catch (err) {
       const fieldErr = err instanceof RequestError ? err.fields.email : undefined;
       if (fieldErr) setError(fieldErr);
@@ -84,12 +87,20 @@ export function NewsletterForm({ tone = "dark" }: { tone?: "dark" | "light" }) {
     }
   }
 
+  const toastEl = <Toast toast={toast} onClose={() => setToast(null)} />;
+
   if (status === "sent") {
-    return <p className={`text-[15px] ${dark ? "text-ivory" : "text-navy"}`} role="status">Thank you — you’re subscribed.</p>;
+    return (
+      <>
+        <p className={`text-[15px] ${dark ? "text-ivory" : "text-navy"}`}>Thank you — you’re subscribed.</p>
+        {toastEl}
+      </>
+    );
   }
 
   return (
     <form onSubmit={onSubmit} noValidate className="relative flex max-w-[460px] flex-wrap gap-2.5">
+      {toastEl}
       <Honeypot />
       <label htmlFor={id} className="sr-only">
         Email address
@@ -136,6 +147,7 @@ export function ContactForm({ areas }: { areas: string[] }) {
   const [serverMessage, setServerMessage] = useState<string>();
   const [errors, setErrors] = useState<FieldErrors<ContactField>>({});
   const [touched, setTouched] = useState<Partial<Record<ContactField, boolean>>>({});
+  const [toast, setToast] = useState<ToastData | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
   const valueOf = (el: HTMLInputElement | HTMLTextAreaElement) => (el.type === "checkbox" ? ((el as HTMLInputElement).checked ? "on" : "") : el.value);
@@ -189,6 +201,7 @@ export function ContactForm({ areas }: { areas: string[] }) {
     try {
       await post("/api/contact", data);
       setStatus("sent");
+      setToast({ tone: "success", title: "Request sent", message: "Thank you — a member of the team will be in touch shortly." });
     } catch (err) {
       const fields = (err instanceof RequestError ? err.fields : {}) as FieldErrors<ContactField>;
       if (Object.keys(fields).length) {
@@ -198,13 +211,17 @@ export function ContactForm({ areas }: { areas: string[] }) {
       } else {
         setServerMessage(err instanceof Error && err.message !== "Request failed" ? err.message : undefined);
         setStatus("error");
+        setToast({ tone: "error", title: "Couldn’t send your request", message: "Please try again, or email us directly." });
       }
     }
   }
 
+  const toastEl = <Toast toast={toast} onClose={() => setToast(null)} />;
+
   if (status === "sent") {
     return (
-      <div role="status" className="flex-[999_1_560px] border-t border-navy pt-6">
+      <div className="flex-[999_1_560px] border-t border-navy pt-6">
+        {toastEl}
         <p className="display text-4xl">Thank you.</p>
         <p className="mt-4 text-[17px] text-muted">We’ve received your request and a member of the team will be in touch shortly.</p>
       </div>
@@ -216,6 +233,7 @@ export function ContactForm({ areas }: { areas: string[] }) {
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate aria-label="Consultation request" className="relative flex min-w-0 flex-[999_1_560px] flex-col gap-6">
+      {toastEl}
       <Honeypot />
       <p className="text-sm text-muted">
         Fields marked <span aria-hidden="true" className="text-[#B42318]">*</span>

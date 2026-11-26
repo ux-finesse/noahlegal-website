@@ -10,7 +10,10 @@ export async function POST(req: Request) {
   }
 
   // Spam bot filled the hidden field: pretend it worked, send nothing.
-  if (clean(body[HONEYPOT])) return NextResponse.json({ ok: true });
+  if (clean(body[HONEYPOT])) {
+    console.info("[contact] spam trap filled — not sent");
+    return NextResponse.json({ ok: true });
+  }
 
   const fields = validateContact(body);
   if (Object.keys(fields).length) {
@@ -27,7 +30,7 @@ export async function POST(req: Request) {
     clean(body.message, 5000),
   ].join("\n");
   try {
-    await sendMail(`Website enquiry — ${clean(body.name, 100)}`, text);
+    await sendMail(`Website enquiry — ${clean(body.name, 100)}`, text, clean(body.email, 200));
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error(err);

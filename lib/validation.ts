@@ -54,5 +54,8 @@ export function validateContact(data: Record<string, unknown>): FieldErrors<Cont
   return errors;
 }
 
-/** Hidden "website" field: real people never see or fill it, spam bots usually do. */
-export const HONEYPOT = "website";
+/**
+ * Hidden spam-trap field: people never see it, bots usually fill it.
+ * Its name avoids words like "website" or "url" so browser autofill leaves it empty.
+ */
+export const HONEYPOT = "nl_hp_check";
