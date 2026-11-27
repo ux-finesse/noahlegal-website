@@ -169,6 +169,14 @@ export const fallbackPeople: Person[] = team.map(([name, role, bar, practiceSlug
     barAdmission: bar,
     featured: i < 4,
     email: `${name.split(" ")[0].toLowerCase()}@noahlegal.org`,
+    // Sample credentials for the fictional placeholders only; real people get theirs from Sanity.
+    ...(portraits[name]
+      ? {}
+      : {
+          education: ["B.L., Nigerian Law School", "LL.B (Hons), University of Lagos"],
+          bars: ["Barrister and Solicitor of the Supreme Court of Nigeria"],
+          memberships: ["Member, Nigerian Bar Association"],
+        }),
     bio: [
       block(`${name} is a ${role.toLowerCase()} at NOAH LEGAL. ${shortBio}`, "normal", `pb${i}a`),
       // Invented background is only used for the fictional placeholders, never for real people.
@@ -181,7 +189,7 @@ export const fallbackPeople: Person[] = team.map(([name, role, bar, practiceSlug
 
 const author = (i: number) => {
   const p = fallbackPeople[i];
-  return { name: p.name, slug: p.slug, role: p.role, practice: p.practice, shortBio: p.shortBio, barAdmission: p.barAdmission };
+  return { name: p.name, slug: p.slug, role: p.role, practice: p.practice, shortBio: p.shortBio, barAdmission: p.barAdmission, email: p.email };
 };
 
 // ---------------------------------------------------------------------------

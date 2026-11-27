@@ -94,14 +94,21 @@ export default async function PracticeAreaPage({ params }: Props) {
               </h2>
               <ul className="mb-2 flex flex-col">
                 {team.map((p) => (
-                  <li key={p.slug} className="border-b border-line last:border-b-0">
-                    <Link href={`/people/${p.slug}`} className="group flex items-center gap-4 py-4 text-navy no-underline">
-                      <Picture src={p.portraitUrl} alt="" label="" className="h-14 w-14 shrink-0 !rounded-full" sizes="56px" />
-                      <span className="flex min-w-0 flex-col">
-                        <span className="font-serif text-xl leading-tight transition-colors group-hover:text-gold-ink">{p.name}</span>
-                        <span className="text-sm text-muted">{p.role}</span>
-                      </span>
+                  <li key={p.slug} className="flex items-center gap-4 border-b border-line py-4 last:border-b-0">
+                    <Link href={`/people/${p.slug}`} tabIndex={-1} aria-hidden className="shrink-0">
+                      <Picture src={p.portraitUrl} alt="" label="" className="h-14 w-14 !rounded-full" sizes="56px" />
                     </Link>
+                    <span className="flex min-w-0 flex-col">
+                      <Link href={`/people/${p.slug}`} className="font-serif text-xl leading-tight text-navy no-underline transition-colors hover:text-gold-ink">
+                        {p.name}
+                      </Link>
+                      <span className="text-sm text-muted">{p.role}</span>
+                      {p.email && (
+                        <a href={`mailto:${p.email.replace(/[[\]]/g, "")}`} className="mt-1 truncate text-sm text-gold-ink no-underline hover:underline">
+                          {p.email.replace(/[[\]]/g, "")}
+                        </a>
+                      )}
+                    </span>
                   </li>
                 ))}
               </ul>

@@ -84,6 +84,7 @@ export function NewsletterForm({ tone = "dark" }: { tone?: "dark" | "light" }) {
       const fieldErr = err instanceof RequestError ? err.fields.email : undefined;
       if (fieldErr) setError(fieldErr);
       setStatus(fieldErr ? "idle" : "error");
+      if (!fieldErr) setToast({ tone: "error", title: "Couldn’t subscribe you", message: "Please try again in a moment." });
     }
   }
 

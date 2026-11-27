@@ -87,6 +87,13 @@ export const copySpec = {
   peopleEyebrow: s("people", "Page label"),
   peopleTitle: s("people", "Page heading"),
   peopleIntro: t("people", "Page intro"),
+  personBioHeading: s("people", "Profile: Biography heading"),
+  personEducationHeading: s("people", "Profile: Education heading"),
+  personBarsHeading: s("people", "Profile: Bars heading"),
+  personMembershipHeading: s("people", "Profile: Membership heading"),
+  personPracticesHeading: s("people", "Profile: Practice areas heading"),
+  personPublicationsHeading: s("people", "Profile: Publications heading"),
+  personMorePeopleHeading: s("people", "Profile: More people heading"),
 
   // Insights
   insightsEyebrow: s("insights", "Page label"),
@@ -202,6 +209,13 @@ export const defaultCopy: Copy = {
   peopleEyebrow: "Our People",
   peopleTitle: "The *counsel* behind the work.",
   peopleIntro: "Partners, associates and specialists who stay with a matter from first call to close.",
+  personBioHeading: "Biography",
+  personEducationHeading: "Education",
+  personBarsHeading: "Bars",
+  personMembershipHeading: "Membership",
+  personPracticesHeading: "Practice areas",
+  personPublicationsHeading: "Authored publications",
+  personMorePeopleHeading: "Meet more of our people",
 
   insightsEyebrow: "Latest insights",
   insightsTitle: "Thinking ahead of *the market.*",

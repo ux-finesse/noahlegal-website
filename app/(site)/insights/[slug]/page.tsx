@@ -136,7 +136,13 @@ export default async function InsightPage({ params }: Props) {
                       {a.shortBio ? ` · ${a.shortBio}` : ""}
                     </span>
                     <span className="flex flex-wrap gap-x-5 gap-y-1">
-                      <Link href="/contact" className="text-sm font-semibold">Discuss this with {a.name.split(" ")[0]}</Link>
+                      {a.email ? (
+                        <a href={`mailto:${a.email.replace(/[[\]]/g, "")}?subject=${encodeURIComponent(insight.title)}`} className="text-sm font-semibold">
+                          Discuss this with {a.name.split(" ")[0]}
+                        </a>
+                      ) : (
+                        <Link href="/contact" className="text-sm font-semibold">Discuss this with {a.name.split(" ")[0]}</Link>
+                      )}
                       <Link href={`/people/${a.slug}`} className="text-sm font-semibold">View profile</Link>
                     </span>
                   </div>

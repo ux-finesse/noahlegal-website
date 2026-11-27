@@ -47,7 +47,7 @@ async function fetchOr<T>(query: string, params: Record<string, unknown>, sample
   }
 }
 
-const personLite = groq`name, "slug": slug.current, role, "practice": practiceAreas[0]->title, "portraitUrl": portrait.asset->url, shortBio, barAdmission`;
+const personLite = groq`name, "slug": slug.current, role, "practice": practiceAreas[0]->title, "portraitUrl": portrait.asset->url, shortBio, barAdmission, email`;
 const insightCard = groq`title, "slug": slug.current, kind, publishedAt, standfirst, featured, "imageUrl": image.asset->url, "practice": practiceArea->{title, "slug": slug.current}`;
 
 export async function getSettings(): Promise<Settings> {
@@ -83,7 +83,7 @@ export function getPeople(): Promise<Person[]> {
 
 export function getPerson(slug: string): Promise<Person | null> {
   return fetchOr(
-    groq`*[_type == "person" && slug.current == $slug][0]{${personLite}, email, bio, "practices": practiceAreas[]->{title, "slug": slug.current}}`,
+    groq`*[_type == "person" && slug.current == $slug][0]{${personLite}, phone, education, bars, memberships, bio, "practices": practiceAreas[]->{title, "slug": slug.current}}`,
     { slug },
     fallbackPeople.find((p) => p.slug === slug) ?? null,
   );
@@ -91,6 +91,15 @@ export function getPerson(slug: string): Promise<Person | null> {
 
 export function getInsights(): Promise<InsightCard[]> {
   return fetchOr(groq`*[_type == "insight"] | order(publishedAt desc){${insightCard}}`, {}, fallbackInsights);
+}
+
+/** Insights a person wrote or co-wrote, newest first. */
+export function getInsightsByAuthor(slug: string): Promise<InsightCard[]> {
+  return fetchOr(
+    groq`*[_type == "insight" && $slug in authors[]->slug.current] | order(publishedAt desc)[0...4]{${insightCard}}`,
+    { slug },
+    fallbackInsights.filter((i) => i.authors?.some((a) => a.slug === slug)).slice(0, 4),
+  );
 }
 
 export function getInsight(slug: string): Promise<Insight | null> {

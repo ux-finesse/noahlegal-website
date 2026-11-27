@@ -20,10 +20,14 @@ export type PersonLite = {
   portraitUrl?: string;
   shortBio?: string;
   barAdmission?: string;
+  email?: string;
 };
 
 export type Person = PersonLite & {
-  email?: string;
+  phone?: string;
+  education?: string[];
+  bars?: string[];
+  memberships?: string[];
   featured?: boolean;
   bio?: Body;
   practices?: { title: string; slug: string }[];
