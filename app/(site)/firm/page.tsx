@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 
+import { pageMeta } from "@/lib/seo";
+
 import NavyHeader from "@/components/NavyHeader";
 import { Picture, Rich } from "@/components/ui";
 import { getCopy, getPeople, getSettings } from "@/lib/content";
 import Button from "@/components/Button";
 
-export const metadata: Metadata = { title: "The Firm" };
+export async function generateMetadata(): Promise<Metadata> {
+  const copy = await getCopy();
+  return pageMeta({ title: "The Firm", description: copy.seoFirmDescription || copy.seoHomeDescription, path: "/firm" });
+}
 
 
 export default async function FirmPage() {

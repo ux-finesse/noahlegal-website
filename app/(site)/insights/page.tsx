@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 
+import { pageMeta } from "@/lib/seo";
+
 import InsightsBrowser from "@/components/InsightsBrowser";
 import NavyHeader from "@/components/NavyHeader";
 import { NewsletterForm } from "@/components/forms";
 import { Rich } from "@/components/ui";
 import { getCopy, getInsights } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Latest insights" };
+export async function generateMetadata(): Promise<Metadata> {
+  const copy = await getCopy();
+  return pageMeta({ title: "Latest insights", description: copy.seoInsightsDescription || copy.seoHomeDescription, path: "/insights" });
+}
 
 export default async function InsightsPage() {
   const [insights, copy] = await Promise.all([getInsights(), getCopy()]);

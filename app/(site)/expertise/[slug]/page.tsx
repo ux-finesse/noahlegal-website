@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+
+import JsonLd from "@/components/JsonLd";
+import { absoluteUrl, clip, pageMeta, siteUrl } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -16,8 +19,15 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const area = await getPracticeArea((await params).slug);
-  return { title: area?.title ?? "Expertise" };
+  const { slug } = await params;
+  const area = await getPracticeArea(slug);
+  if (!area) return { title: "Expertise" };
+  return pageMeta({
+    title: area.seo?.title || `${area.title} Lawyers in Lagos`,
+    description: area.seo?.description || clip(`${area.summary ?? ""} NOAH LEGAL's ${area.title} team in Lagos, Nigeria.`),
+    path: `/expertise/${slug}`,
+    image: area.seo?.imageUrl || area.imageUrl,
+  });
 }
 
 export default async function PracticeAreaPage({ params }: Props) {
@@ -29,6 +39,18 @@ export default async function PracticeAreaPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: area.title,
+          serviceType: area.title,
+          ...(area.summary ? { description: area.summary } : {}),
+          url: absoluteUrl(`/expertise/${slug}`),
+          provider: { "@id": `${siteUrl}/#firm` },
+          areaServed: { "@type": "Country", name: "Nigeria" },
+        }}
+      />
       <NavyHeader>
         <PageHero
           eyebrow={copy.expertiseEyebrow}

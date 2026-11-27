@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 
+import { pageMeta } from "@/lib/seo";
+
 import NavyHeader from "@/components/NavyHeader";
 import PeopleDirectory from "@/components/PeopleDirectory";
 import { PageHero, Rich } from "@/components/ui";
 import { getCopy, getPeople, getPracticeAreas } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Our People" };
+export async function generateMetadata(): Promise<Metadata> {
+  const copy = await getCopy();
+  return pageMeta({ title: "Our People", description: copy.seoPeopleDescription || copy.seoHomeDescription, path: "/people" });
+}
 
 export default async function PeoplePage() {
   const [people, areas, copy] = await Promise.all([getPeople(), getPracticeAreas(), getCopy()]);

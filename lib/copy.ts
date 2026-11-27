@@ -9,7 +9,7 @@
 export type Pair = { title: string; text: string };
 
 type FieldKind = "string" | "text" | "list" | "pairs";
-type Group = "global" | "home" | "firm" | "expertise" | "practice" | "people" | "insights" | "careers" | "contact";
+type Group = "global" | "home" | "firm" | "expertise" | "practice" | "people" | "insights" | "careers" | "contact" | "seo";
 
 type Spec = { kind: FieldKind; group: Group; title: string; help?: string };
 
@@ -121,6 +121,16 @@ export const copySpec = {
   // Contact
   contactEyebrow: s("contact", "Page label"),
   contactTitle: s("contact", "Page heading"),
+
+  // Search & sharing (Google results and link previews)
+  seoHomeTitle: s("seo", "Home: search title", "Shown in Google and link previews. Aim for under 60 characters."),
+  seoHomeDescription: t("seo", "Home: search description", "Also used for any page without its own description. Aim for 120–160 characters."),
+  seoFirmDescription: t("seo", "The Firm: search description"),
+  seoExpertiseDescription: t("seo", "Expertise: search description"),
+  seoPeopleDescription: t("seo", "Our People: search description"),
+  seoInsightsDescription: t("seo", "Insights: search description"),
+  seoCareersDescription: t("seo", "Careers: search description"),
+  seoContactDescription: t("seo", "Contact: search description"),
 } satisfies Record<string, Spec>;
 
 type SpecMap = typeof copySpec;
@@ -138,6 +148,7 @@ export const copyGroups: { name: Group; title: string }[] = [
   { name: "insights", title: "Insights" },
   { name: "careers", title: "Careers" },
   { name: "contact", title: "Contact" },
+  { name: "seo", title: "Search & sharing" },
 ];
 
 export const defaultCopy: Copy = {
@@ -245,6 +256,16 @@ export const defaultCopy: Copy = {
 
   contactEyebrow: "Contact",
   contactTitle: "Tell us what you’re *working on.*",
+  seoHomeTitle: "NOAH LEGAL — Commercial Law Firm in Lagos, Nigeria",
+  seoHomeDescription:
+    "NOAH LEGAL is a commercial law firm in Victoria Island, Lagos, advising businesses, lenders and investors on transactions, disputes and regulation.",
+  seoFirmDescription: "About NOAH LEGAL: a commercial law firm in Victoria Island, Lagos — our story, approach and the team behind the work.",
+  seoExpertiseDescription:
+    "NOAH LEGAL's practice areas: banking and finance, corporate and commercial, disputes and arbitration, energy, data protection, tax, real estate and more.",
+  seoPeopleDescription: "Meet the partners, associates and specialists at NOAH LEGAL, a commercial law firm in Lagos, Nigeria.",
+  seoInsightsDescription: "Legal updates, articles and analysis from NOAH LEGAL on Nigerian business law, regulation and disputes.",
+  seoCareersDescription: "Careers at NOAH LEGAL: open roles for lawyers, interns and business services staff at our Lagos office.",
+  seoContactDescription: "Contact NOAH LEGAL at 97 Adeola Odeku Street, Victoria Island, Lagos. Call, email or send us a request for a meeting.",
 };
 
 /** Swap {placeholders} in a copy string, e.g. fill("Talk to our {area} team.", { area: "Tax" }). */

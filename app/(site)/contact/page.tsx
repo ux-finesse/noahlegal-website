@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 
+import { pageMeta } from "@/lib/seo";
+
 import NavyHeader from "@/components/NavyHeader";
 import { ContactForm } from "@/components/forms";
 import { Rich } from "@/components/ui";
 import { getCopy, getPracticeAreas, getSettings } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Contact" };
+export async function generateMetadata(): Promise<Metadata> {
+  const copy = await getCopy();
+  return pageMeta({ title: "Contact", description: copy.seoContactDescription || copy.seoHomeDescription, path: "/contact" });
+}
 
 export default async function ContactPage() {
   const [settings, areas, copy] = await Promise.all([getSettings(), getPracticeAreas(), getCopy()]);

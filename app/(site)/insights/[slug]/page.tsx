@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+
+import JsonLd from "@/components/JsonLd";
+import { absoluteUrl, clip, pageMeta, siteUrl } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -23,8 +26,17 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const i = await getInsight((await params).slug);
-  return { title: i?.title ?? "Insights", description: i?.standfirst };
+  const { slug } = await params;
+  const i = await getInsight(slug);
+  if (!i) return { title: "Insights" };
+  return pageMeta({
+    title: i.seo?.title || i.title,
+    description: i.seo?.description || clip(i.standfirst),
+    path: `/insights/${slug}`,
+    image: i.seo?.imageUrl || i.imageUrl,
+    type: "article",
+    publishedTime: i.publishedAt,
+  });
 }
 
 function initials(name: string) {
@@ -56,6 +68,23 @@ export default async function InsightPage({ params }: Props) {
   return (
     <>
       <NavyHeader />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: insight.title,
+          ...(insight.standfirst ? { description: insight.standfirst } : {}),
+          ...(insight.imageUrl ? { image: [absoluteUrl(insight.imageUrl)] } : {}),
+          datePublished: insight.publishedAt,
+          url: absoluteUrl(`/insights/${slug}`),
+          mainEntityOfPage: absoluteUrl(`/insights/${slug}`),
+          ...(insight.practice ? { articleSection: insight.practice.title } : {}),
+          author: authors.length
+            ? authors.map((a) => ({ "@type": "Person", name: a.name, url: absoluteUrl(`/people/${a.slug}`) }))
+            : { "@id": `${siteUrl}/#firm` },
+          publisher: { "@id": `${siteUrl}/#firm` },
+        }}
+      />
       <ReadingProgress targetId="article" />
       <main>
         <article id="article" className="mx-auto max-w-[1024px] px-6 pb-24 pt-[72px] text-lg leading-[1.75] text-[#2A3350]">

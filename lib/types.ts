@@ -2,7 +2,10 @@ import type { PortableTextBlock } from "@portabletext/react";
 
 export type Body = Array<PortableTextBlock | { _type: "pullQuote"; _key: string; text: string }>;
 
+export type Seo = { title?: string; description?: string; imageUrl?: string };
+
 export type PracticeArea = {
+  seo?: Seo;
   title: string;
   slug: string;
   summary?: string;
@@ -24,6 +27,7 @@ export type PersonLite = {
 };
 
 export type Person = PersonLite & {
+  seo?: Seo;
   phone?: string;
   education?: string[];
   bars?: string[];
@@ -47,6 +51,7 @@ export type InsightCard = {
 };
 
 export type Insight = InsightCard & {
+  seo?: Seo;
   authors: PersonLite[];
   readingMinutes?: number;
   body?: Body;

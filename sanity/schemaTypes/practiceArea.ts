@@ -12,6 +12,7 @@ export const practiceArea = defineType({
     defineField({ name: "featured", title: "Show on homepage", type: "boolean", initialValue: false }),
     defineField({ name: "image", type: "image", options: { hotspot: true } }),
     defineField({ name: "body", title: "Page content", type: "array", of: [{ type: "block" }] }),
+    defineField({ name: "seo", title: "Search & sharing", type: "seo" }),
     defineField({
       name: "experience",
       title: "Representative experience",

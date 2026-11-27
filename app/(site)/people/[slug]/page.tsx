@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+
+import JsonLd from "@/components/JsonLd";
+import { absoluteUrl, clip, pageMeta, siteUrl } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -14,8 +17,16 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const p = await getPerson((await params).slug);
-  return { title: p?.name ?? "Our People" };
+  const { slug } = await params;
+  const p = await getPerson(slug);
+  if (!p) return { title: "Our People" };
+  return pageMeta({
+    title: p.seo?.title || `${p.name}, ${p.role}`,
+    description: p.seo?.description || clip(`${p.name} is a ${p.role} at NOAH LEGAL, Lagos. ${p.shortBio ?? ""}`),
+    path: `/people/${slug}`,
+    image: p.seo?.imageUrl || p.portraitUrl,
+    type: "profile",
+  });
 }
 
 const plain = (v: string) => v.replace(/[[\]]/g, "");
@@ -46,6 +57,21 @@ export default async function PersonPage({ params }: Props) {
   return (
     <>
       <NavyHeader />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: person.name,
+          jobTitle: person.role,
+          url: absoluteUrl(`/people/${slug}`),
+          ...(person.portraitUrl ? { image: absoluteUrl(person.portraitUrl) } : {}),
+          ...(person.email ? { email: plain(person.email) } : {}),
+          ...(person.phone ? { telephone: person.phone } : {}),
+          ...(person.shortBio ? { description: person.shortBio } : {}),
+          worksFor: { "@id": `${siteUrl}/#firm` },
+          knowsAbout: practices.map((p) => p.title),
+        }}
+      />
       <main>
         <div className="container-site grid gap-x-16 gap-y-12 pb-28 pt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:pt-24">
           <div className="lg:flex lg:items-start lg:justify-end">

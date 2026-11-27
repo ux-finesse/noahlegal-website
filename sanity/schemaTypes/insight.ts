@@ -38,6 +38,7 @@ export const insight = defineType({
     defineField({ name: "takeaways", title: "Key takeaways", type: "array", of: [{ type: "string" }] }),
     defineField({ name: "footnotes", title: "Notes / citations", type: "array", of: [{ type: "text", rows: 2 }] }),
     defineField({ name: "pdf", title: "PDF (newsletters, full reports)", type: "file", options: { accept: "application/pdf" } }),
+    defineField({ name: "seo", title: "Search & sharing", type: "seo" }),
   ],
   orderings: [{ title: "Newest first", name: "dateDesc", by: [{ field: "publishedAt", direction: "desc" }] }],
   preview: { select: { title: "title", subtitle: "kind", media: "image" } },

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+
+import { pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 
 import NavyHeader from "@/components/NavyHeader";
@@ -18,8 +20,9 @@ export function generateStaticParams() {
 export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const p = pages[(await params).legal as keyof typeof pages];
-  return { title: p?.title };
+  const { legal } = await params;
+  const p = pages[legal as keyof typeof pages];
+  return p ? pageMeta({ title: p.title, path: `/${legal}` }) : {};
 }
 
 export default async function LegalPage({ params }: Props) {

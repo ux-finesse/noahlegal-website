@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import Header from "@/components/Header";
@@ -6,6 +7,12 @@ import { menuInsights, navLabels } from "@/components/NavyHeader";
 import { formatDate, getCopy, getInsights, getPeople, getPracticeAreas, getSettings } from "@/lib/content";
 import Button, { ArrowLink } from "@/components/Button";
 import { PracticeCard, practiceGrid } from "@/components/PracticeCard";
+import { pageMeta } from "@/lib/seo";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const copy = await getCopy();
+  return pageMeta({ title: copy.seoHomeTitle, description: copy.seoHomeDescription, path: "/", absoluteTitle: true });
+}
 
 export default async function HomePage() {
   const [areas, people, insights, settings, copy] = await Promise.all([getPracticeAreas(), getPeople(), getInsights(), getSettings(), getCopy()]);

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 
 import NavyHeader from "@/components/NavyHeader";
@@ -7,7 +9,10 @@ import { CtaBand, PageHero, Rich } from "@/components/ui";
 import { fill } from "@/lib/copy";
 import { getCopy, getPracticeAreas } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Expertise" };
+export async function generateMetadata(): Promise<Metadata> {
+  const copy = await getCopy();
+  return pageMeta({ title: "Expertise", description: copy.seoExpertiseDescription || copy.seoHomeDescription, path: "/expertise" });
+}
 
 
 export default async function ExpertisePage() {

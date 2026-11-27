@@ -25,6 +25,7 @@ export const person = defineType({
     defineField({ name: "bars", title: "Bars", type: "array", of: [{ type: "string" }], description: "e.g. Barrister and Solicitor of the Supreme Court of Nigeria" }),
     defineField({ name: "memberships", type: "array", of: [{ type: "string" }], description: "e.g. Member, Nigerian Bar Association" }),
     defineField({ name: "featured", title: "Show on homepage", type: "boolean", initialValue: false }),
+    defineField({ name: "seo", title: "Search & sharing", type: "seo" }),
   ],
   preview: { select: { title: "name", subtitle: "role", media: "portrait" } },
 });

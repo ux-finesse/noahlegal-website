@@ -71,7 +71,7 @@ export function getPracticeAreas(): Promise<PracticeArea[]> {
 
 export function getPracticeArea(slug: string): Promise<PracticeArea | null> {
   return fetchOr(
-    groq`*[_type == "practiceArea" && slug.current == $slug][0]{title, "slug": slug.current, summary, "imageUrl": image.asset->url, body, experience[]{summary, tag}}`,
+    groq`*[_type == "practiceArea" && slug.current == $slug][0]{title, "slug": slug.current, summary, "imageUrl": image.asset->url, body, experience[]{summary, tag}, "seo": seo{title, description, "imageUrl": image.asset->url}}`,
     { slug },
     fallbackPracticeAreas.find((p) => p.slug === slug) ?? null,
   );
@@ -83,7 +83,7 @@ export function getPeople(): Promise<Person[]> {
 
 export function getPerson(slug: string): Promise<Person | null> {
   return fetchOr(
-    groq`*[_type == "person" && slug.current == $slug][0]{${personLite}, phone, education, bars, memberships, bio, "practices": practiceAreas[]->{title, "slug": slug.current}}`,
+    groq`*[_type == "person" && slug.current == $slug][0]{${personLite}, phone, education, bars, memberships, bio, "practices": practiceAreas[]->{title, "slug": slug.current}, "seo": seo{title, description, "imageUrl": image.asset->url}}`,
     { slug },
     fallbackPeople.find((p) => p.slug === slug) ?? null,
   );
@@ -105,7 +105,7 @@ export function getInsightsByAuthor(slug: string): Promise<InsightCard[]> {
 export function getInsight(slug: string): Promise<Insight | null> {
   return fetchOr(
     groq`*[_type == "insight" && slug.current == $slug][0]{${insightCard}, readingMinutes, body, takeaways, footnotes,
-      "pdfUrl": pdf.asset->url, "authors": coalesce(authors[]->{${personLite}}, [])}`,
+      "pdfUrl": pdf.asset->url, "authors": coalesce(authors[]->{${personLite}}, []), "seo": seo{title, description, "imageUrl": image.asset->url}}`,
     { slug },
     fallbackInsights.find((i) => i.slug === slug) ?? null,
   );

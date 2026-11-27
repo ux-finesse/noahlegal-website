@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 
+import { pageMeta } from "@/lib/seo";
+
 import JobsList from "@/components/JobsList";
 import NavyHeader from "@/components/NavyHeader";
 import { Picture, Rich } from "@/components/ui";
 import { getCopy, getJobs, getSettings } from "@/lib/content";
 import Button from "@/components/Button";
 
-export const metadata: Metadata = { title: "Careers" };
+export async function generateMetadata(): Promise<Metadata> {
+  const copy = await getCopy();
+  return pageMeta({ title: "Careers", description: copy.seoCareersDescription || copy.seoHomeDescription, path: "/careers" });
+}
 
 
 export default async function CareersPage() {
